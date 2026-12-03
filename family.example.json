@@ -1,0 +1,17 @@
+{
+  "timezone": "America/Chicago",
+  "dinnerCalendarId": "",
+  "people": [
+    { "initial": "A", "name": "Alex",   "color": "#57c07a", "aliases": [] },
+    { "initial": "B", "name": "Blake",  "color": "#5b9bf8" },
+    { "initial": "C", "name": "Casey",  "color": "#a78bfa" },
+    { "initial": "P", "name": "Parker", "color": "#e0483d" },
+    { "initial": "J", "name": "Jordan", "color": "#cc6b1f" }
+  ],
+  "calendars": [
+    { "id": "your-family-calendar-id@group.calendar.google.com", "label": "Family",   "color": "#f4b942", "weight": "primary" },
+    { "id": "you@example.com",                                   "label": "Jordan",   "color": "#cc6b1f", "weight": "primary" },
+    { "id": "you@work.example.com",                              "label": "Work",     "color": "#64748b", "weight": "muted", "allDayOnly": true },
+    { "id": "en.usa#holiday@group.v.calendar.google.com",        "label": "Holidays", "color": "#4fa8a5", "weight": "primary" }
+  ]
+}

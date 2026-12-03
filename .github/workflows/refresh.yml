@@ -1,0 +1,66 @@
+name: Refresh family dashboard
+
+# Fires roughly every two hours. There is deliberately NO clock-based gate.
+#
+# An earlier version fired at both DST-candidate hours and used a gate job to
+# drop whichever wasn't local-correct, by checking the hour at runtime. GitHub
+# delays scheduled workflows — routinely by tens of minutes, observed here at
+# 2.5 hours — so delayed runs landed in a different hour than they were
+# scheduled for and the gate discarded them as the "DST twin". Two days of
+# firings were silently thrown away and the Hub went stale.
+#
+# Instead every firing renders, and src/index.js uploads only when the
+# dashboard's content fingerprint actually changes. Delays become harmless, and
+# the DST problem disappears on its own: of the two firings around local
+# midnight, whichever lands after the rollover sees new content and uploads
+# while the other is a no-op.
+on:
+  schedule:
+    - cron: '0 1,3,5,7,9,11,13,15,17,19,21,23 * * *'
+  workflow_dispatch:
+  # On-demand refresh, e.g. from a phone shortcut right after adding an event.
+  repository_dispatch:
+    types: [refresh]
+
+concurrency:
+  group: dashboard-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      # Fonts are embedded in the render, so only the browser is needed.
+      - run: npx playwright install --with-deps chromium
+
+      - name: Restore credentials
+        env:
+          OAUTH_CLIENT: ${{ secrets.GOOGLE_OAUTH_CLIENT }}
+          TOKEN: ${{ secrets.GOOGLE_TOKEN }}
+          FAMILY_CONFIG: ${{ secrets.FAMILY_CONFIG }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$OAUTH_CLIENT" > secrets/oauth-client.json
+          printf '%s' "$TOKEN"        > secrets/token.json
+          # Names and calendar IDs stay out of the repo; see family.example.json.
+          if [ -z "$FAMILY_CONFIG" ]; then
+            echo "::error::FAMILY_CONFIG secret is not set. Add your family.json as a repository secret."
+            exit 1
+          fi
+          printf '%s' "$FAMILY_CONFIG" > family.json
+
+      - run: npm run refresh
+
+      - name: Scrub credentials
+        if: always()
+        run: rm -rf secrets family.json

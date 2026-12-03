@@ -1,0 +1,8 @@
+node_modules/
+out/
+secrets/
+.env
+.DS_Store
+
+# Personal config — names, calendar IDs. See family.example.json.
+family.json
