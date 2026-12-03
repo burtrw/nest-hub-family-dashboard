@@ -4,6 +4,8 @@ Renders your family week as a 1280×800 image and pushes it into a Google Photos
 album that the Nest Hub Max shows in ambient Photo Frame mode. It's a Skylight
 substitute for hardware you already own.
 
+The story behind it: [The Google Nest Hub beats the Skylight](https://ronnieburt.com/the-google-nest-hub-beats-the-skylight/).
+
 The Hub can't run apps, so this is a slideshow, not a UI — no tapping, and the
 picture is as fresh as the last run.
 
