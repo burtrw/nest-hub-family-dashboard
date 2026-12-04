@@ -6,6 +6,10 @@ substitute for hardware you already own.
 
 The story behind it: [The Google Nest Hub beats the Skylight](https://ronnieburt.com/the-google-nest-hub-beats-the-skylight/).
 
+**Setting it up with an AI agent?** Give Claude Code, Codex, or any coding agent
+this repo's link and ask it to set up your family calendar. It'll follow
+[AGENTS.md](AGENTS.md) and walk you through the rest.
+
 The Hub can't run apps, so this is a slideshow, not a UI — no tapping, and the
 picture is as fresh as the last run.
 
