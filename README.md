@@ -1,5 +1,7 @@
 # Family Dashboard → Nest Hub Max
 
+![Sample dashboard: today and tomorrow with dinner on the left, the next five days on the right. Fake family.](docs/example-dashboard.png)
+
 Renders your family week as a 1280×800 image and pushes it into a Google Photos
 album that the Nest Hub Max shows in ambient Photo Frame mode. It's a Skylight
 substitute for hardware you already own.
